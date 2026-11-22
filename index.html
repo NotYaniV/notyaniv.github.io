@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinay Prabhu — Senior Backend &amp; Platform Engineer</title>
-<meta name="description" content="Senior backend and platform engineer. 5+ years on Python, Go, PostgreSQL and AWS across SaaS, IoT and EV platforms. I find the bugs teams learned to live with.">
+<title>Vinay Prabhu — Senior Backend Engineer</title>
+<meta name="description" content="Senior backend engineer, 6 years in Python, Go and AWS. Distributed systems, billing and revenue integrity, performance and reliability. Built a fraud-detection engine from zero, cut CPU 97% on a swap-authorization service, found a 10,978 kWh revenue leak.">
 <meta name="author" content="Vinay Vishnu Prabhu">
 <meta name="theme-color" content="#080808">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vinay Prabhu — Senior Backend &amp; Platform Engineer">
-<meta property="og:description" content="Built a swap-fraud detection system that screened 33,000+ transactions in two weeks. Avoided a projected 80–85% cloud run-rate increase. Killed a weekly restart ritual. 5+ years of Python, Go, AWS and distributed systems.">
+<meta property="og:title" content="Vinay Prabhu — Senior Backend Engineer">
+<meta property="og:description" content="Fraud engine from zero: 33,000+ swaps screened in two weeks. CPU 40% → 1.1% on the service that authorizes every swap. ~10,978 kWh/quarter revenue leak found and fixed. 42.8× faster push notifications. 6 years of Python, Go, AWS and distributed systems.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -397,10 +397,31 @@ html[data-theme="light"] .prompt i,html[data-theme="light"] .boot-cur{background
 .role-when{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .role-title{margin-top:.5rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .role-line{margin:.8rem 0 0;max-width:64ch;color:var(--body-2);font-size:.84rem}
+/* timeline is built for a 15-second scan: scale line, four numbers, one line per pillar */
+.role-scale{margin:.8rem 0 0;font-size:.7rem;letter-spacing:.06em;color:var(--muted);max-width:72ch}
+.role-trail{margin:.8rem 0 0;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.role-trail b{color:var(--accent);font-weight:600}
+.role-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:1.1rem 0 0;max-width:780px;
+  border-top:var(--rule);border-left:var(--rule)}
+.role-stats div{border-right:var(--rule);border-bottom:var(--rule);padding:.85rem .9rem}
+.role-stats b{display:block;font-family:var(--font-display);font-variation-settings:'wdth' 110,'wght' 800;
+  font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1;letter-spacing:-.03em;color:var(--text);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.role-stats div:first-child b{color:var(--accent)}
+.role-stats span{display:block;margin-top:.45rem;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);line-height:1.45}
+.role-pillars{list-style:none;margin:1rem 0 0;padding:0;max-width:780px}
+.role-pillars li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.role-pillars i{font-style:normal;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:.25rem}
+.role-pillars p{margin:0;font-size:.84rem;line-height:1.5;color:var(--body-2)}
+.role-pillars p b{color:var(--text);font-weight:600}
+@media (max-width:560px){.role-pillars li{grid-template-columns:1fr;gap:.2rem}}
 @media (min-width:1000px){
   .role{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);
-    gap:clamp(2rem,4vw,3.5rem);align-items:start}
-  .role-line{margin-top:.35rem;max-width:78ch}
+    column-gap:clamp(2rem,4vw,3.5rem);row-gap:0;align-items:start}
+  .role > .role-meta{grid-row:1 / span 3}
+  .role > :not(.role-meta){grid-column:2}
+  .role-line,.role-scale,.role-trail{margin-top:.35rem;max-width:78ch}
 }
 
 /* ── project ─────────────────────────────────────────────── */
@@ -683,7 +704,7 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand"><b>VINAY PRABHU</b> <i>/ SR. BACKEND &amp; PLATFORM ENG</i></div>
+    <div class="brand"><b>VINAY PRABHU</b> <i>/ SR. BACKEND ENGINEER</i></div>
     <nav class="topbar-links" aria-label="Sections">
       <a href="#impact">Impact</a>
       <a href="#work">Work</a>
@@ -721,11 +742,12 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
           <span class="ln"><span class="w">Prabhu</span></span>
         </h1>
         <div class="hero-role" data-rise>
-          <b>Senior Backend &amp; Platform Engineer</b>
-          <span>5+ yrs</span>
+          <b>Senior Backend Engineer</b>
+          <span>6 yrs</span>
           <span>Goa, India → Remote</span>
         </div>
-        <p class="hero-line" data-rise>I find the bugs teams<br>learned to <em>live with.</em></p>
+        <p class="hero-line" data-rise>I own the systems where<br>revenue and reliability <em>meet.</em></p>
+        <p class="sec-sub" data-rise>Size the problem on production data. Ship behind a kill switch. Prove it with numbers. Currently running the backend behind 2,000+ e-bikes, 7,000+ batteries and 180+ swap stations.</p>
         <div class="hero-cta" data-rise>
           <a class="btn solid magnetic" href="#work"><span>See the receipts</span><span class="arw">→</span></a>
           <a class="btn magnetic" href="Vinay_Prabhu_Senior_Backend_Engineer.pdf" download><span>Download CV</span><span class="arw">↓</span></a>
@@ -734,26 +756,27 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
 
       <figure class="diagram" data-rise style="margin:0">
         <canvas id="diagram" width="1000" height="560" role="img"
-          aria-label="Animated architecture diagram of a production system: a partner API, an SPA client and Azure Event Hubs feeding a FastAPI service, which fans out through SQS to workers writing to PostgreSQL, DynamoDB and Redis, with an LLM agent attached to the API. The diagram marks, in turn, where five real production findings were made."></canvas>
+          aria-label="Animated architecture diagram of the battery-swap platform: e-bikes, swap stations and the mobile app connect through nginx with mutual TLS to the core services (swap authorization, billing, the IoT command server and the scanner), which use SQLite replicated with LiteFS, a fraud engine and a partner API. The diagram marks, in turn, where seven real production findings were made."></canvas>
 
         <figcaption class="fig-case">
           <div class="fig-head">
             <span class="fig-id">CASE <b id="caseNo">01</b></span>
-            <h2 class="fig-title" id="caseTitle">The revenue leak nobody could see</h2>
+            <h2 class="fig-title" id="caseTitle">A fraud engine from zero labelled data</h2>
           </div>
-          <p class="fig-note" id="caseNote">Operations had no way to separate a fraudulent swap from a legitimate one. A rule engine correlating four to five telemetry signals per transaction screened 33,000+ swaps in two weeks and confirmed 30+ fraud cases.</p>
+          <p class="fig-note" id="caseNote">No labelled fraud, no baseline. I built the platform's first swap-fraud detection engine: set-differencing every bike's battery packs across each swap, two-pass reconciliation, a five-step evidence ladder. First two weeks: 33,000+ swaps screened, 30+ cases confirmed.</p>
           <div class="fig-foot">
             <p class="fig-metric">
               <span class="fig-from" id="caseFrom"></span><b id="caseVal">33K</b><span class="fig-unit" id="caseUnit">+</span>
               <em id="caseLabel">swaps screened in two weeks</em>
             </p>
             <div class="fig-nav" role="tablist" aria-label="Production incidents">
-              <button type="button" role="tab" aria-selected="true"  data-case="0" aria-label="Case 01, the swap-fraud detection system">01</button>
-              <button type="button" role="tab" aria-selected="false" data-case="1" aria-label="Case 02, the Partner API cost flaw">02</button>
+              <button type="button" role="tab" aria-selected="true"  data-case="0" aria-label="Case 01, the swap-fraud detection engine">01</button>
+              <button type="button" role="tab" aria-selected="false" data-case="1" aria-label="Case 02, the 10,978 kWh revenue leak">02</button>
               <button type="button" role="tab" aria-selected="false" data-case="2" aria-label="Case 03, the CPU starvation">03</button>
-              <button type="button" role="tab" aria-selected="false" data-case="3" aria-label="Case 04, the file-descriptor leak">04</button>
-              <button type="button" role="tab" aria-selected="false" data-case="4" aria-label="Case 05, runaway SQLite WAL growth">05</button>
-              <button type="button" role="tab" aria-selected="false" data-case="5" aria-label="Case 06, the misdiagnosed slowness">06</button>
+              <button type="button" role="tab" aria-selected="false" data-case="3" aria-label="Case 04, the 42.8 times faster push notifications">04</button>
+              <button type="button" role="tab" aria-selected="false" data-case="4" aria-label="Case 05, the billing and IoT split-brain">05</button>
+              <button type="button" role="tab" aria-selected="false" data-case="5" aria-label="Case 06, the Partner API cost flaw">06</button>
+              <button type="button" role="tab" aria-selected="false" data-case="6" aria-label="Case 07, the file-descriptor leak">07</button>
             </div>
           </div>
         </figcaption>
@@ -768,7 +791,7 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
     <div class="sec-head">
       <div>
         <h2 class="sec-title" data-scramble>Measured in production</h2>
-        <p class="sec-sub">Not estimates. Numbers from systems that were running, breaking, or costing too much before I touched them.</p>
+        <p class="sec-sub">Not estimates. Numbers from systems that were running, leaking, or breaking before I touched them — on a platform doing 1,200+ battery swaps a day across East Africa.</p>
       </div>
     </div>
 
@@ -776,42 +799,62 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
       <div class="metric lead" data-rise>
         <div class="metric-val"><span class="num" data-value="33">33</span><span class="suf">K+</span></div>
         <div class="metric-lbl">Swaps screened for fraud, in two weeks</div>
-        <p class="metric-note">Gave operations its first quantified view of fleet-wide fraud — 30+ cases confirmed, 600+ flagged — by building a rule engine correlating 4–5 telemetry signals per transaction.</p>
+        <p class="metric-note">Built the platform's first swap-fraud detection engine from zero labelled data to a production service. 30+ cases confirmed, 600+ flagged — the business's first quantified view of fleet-wide fraud.</p>
+      </div>
+      <div class="metric" data-rise>
+        <div class="metric-val"><span class="pre">~</span><span class="num" data-value="10978">10,978</span><span class="suf">kWh</span></div>
+        <div class="metric-lbl">Revenue leak found, every quarter</div>
+        <p class="metric-note">~4,600 "orphan" swaps going unbilled every 3 months. Proved the billing formula 99.4% accurate, found the loophole, wrote the CTO decision doc, shipped the fix behind a flag.</p>
+      </div>
+      <div class="metric" data-rise>
+        <div class="metric-val"><span class="pre">40→</span><span class="num" data-value="1.1">1.1</span><span class="suf">%</span></div>
+        <div class="metric-lbl">CPU on the swap-authorization service</div>
+        <p class="metric-note">−97%. Peak 65% → 6.7%. The service that authorizes every swap stopped starving its neighbours — profiled first, shipped in 3 risk tiers, each behind a kill switch.</p>
+      </div>
+      <div class="metric" data-rise>
+        <div class="metric-val"><span class="num" data-value="42.8">42.8</span><span class="suf">×</span></div>
+        <div class="metric-lbl">Faster mobile push notifications</div>
+        <p class="metric-note">Event-loop stalls cut from 7,659 ms to 16 ms by sharing the auth token and HTTP session and moving token refresh off the loop.</p>
+      </div>
+      <div class="metric" data-rise>
+        <div class="metric-val"><span class="pre">51→</span><span class="num" data-value="1">1</span></div>
+        <div class="metric-lbl">Devices drifting from billing</div>
+        <p class="metric-note">Ended a split-brain between billing and the IoT command server. The catch-up worker has applied 1,246 overrides and repaired 17 devices in production.</p>
       </div>
       <div class="metric" data-rise>
         <div class="metric-val"><span class="pre">−</span><span class="num" data-value="85">85</span><span class="suf">%</span></div>
         <div class="metric-lbl">Projected cloud run-rate avoided</div>
-        <p class="metric-note">Killed an 80–85% run-rate increase before it shipped, by catching the cost flaw in a planned Partner API and re-architecting it in 3 days against a 3-week estimate.</p>
+        <p class="metric-note">Caught the cost flaw in a planned Partner API before build and re-architected it as a dual-mode pull/push service — in 3 days against a 3-week estimate.</p>
       </div>
       <div class="metric" data-rise>
-        <div class="metric-val"><span class="pre">40→</span><span class="num" data-value="1.1">1.1</span><span class="suf">%</span></div>
-        <div class="metric-lbl">Average CPU on a core service</div>
-        <p class="metric-note">Freed co-located services that couldn't execute reliably — peak 65% → 6.7% — by building a pidstat watcher sampling three days and time windows to find the real offenders.</p>
+        <div class="metric-val"><span class="num" data-value="0.43">0.43</span><span class="suf">%</span></div>
+        <div class="metric-lbl">False-positive rate, sized before build</div>
+        <p class="metric-note">Every fraud rule validated on production data first: 45,295 events, 17,709 real pack pairs, staged physical fraud at live stations. Rollout: 0 false reclassifications, 146/146 tests green.</p>
       </div>
       <div class="metric" data-rise>
-        <div class="metric-val"><span class="num" data-value="19">19</span><span class="suf">GB</span></div>
-        <div class="metric-lbl">EC2 disk recovered</div>
-        <p class="metric-note">Stopped data loss in starved co-located services, by correcting SQLite WAL checkpointing and adding a scheduled disk-audit script.</p>
+        <div class="metric-val"><span class="pre">4/wk→</span><span class="num" data-value="0">0</span></div>
+        <div class="metric-lbl">Emergency restarts</div>
+        <p class="metric-note">Root-caused a file-descriptor leak with an AI code-analysis agent I built. Zero recurrences since.</p>
       </div>
       <div class="metric" data-rise>
         <div class="metric-val"><span class="num" data-value="40">40</span><span class="suf">%</span></div>
         <div class="metric-lbl">Throughput increase</div>
-        <p class="metric-note">Raised throughput on a platform running thousands of daily executions, by decomposing the backend into FastAPI microservices and event-driven pipelines on DynamoDB and SQS.</p>
+        <p class="metric-note">On a test-automation platform running thousands of daily executions, by decomposing the backend into Python microservices and event-driven pipelines on DynamoDB and SQS.</p>
       </div>
       <div class="metric" data-rise>
         <div class="metric-val"><span class="pre">30→</span><span class="num" data-value="85">85</span><span class="suf">%</span></div>
-        <div class="metric-lbl">SLA compliance</div>
-        <p class="metric-note">Raised compliance in 3 months, by leading a 5-engineer support engineering team through systematic incident-response and stability work.</p>
+        <div class="metric-lbl">SLA compliance, in 3 months</div>
+        <p class="metric-note">Leading a 5-engineer support engineering team through incident-response process and platform stability work.</p>
       </div>
       <div class="metric" data-rise>
         <div class="metric-val"><span class="num" data-value="70">70</span><span class="suf">+</span></div>
         <div class="metric-lbl">Technical interviews run</div>
-        <p class="metric-note">Set how the organisation evaluated backend candidates, by running 70+ interviews and owning the hiring bar across teams.</p>
+        <p class="metric-note">Set how the organisation evaluated backend candidates.</p>
       </div>
       <div class="metric" data-rise>
         <div class="metric-val"><span class="num" data-value="1000">1,000</span><span class="suf">+</span></div>
         <div class="metric-lbl">Beta users at 99% uptime</div>
-        <p class="metric-note">Took Jii App from nothing to 1,000+ beta users, by architecting a multi-service SaaS platform end to end and leading a 10-person cross-functional team.</p>
+        <p class="metric-note">Jii App, from nothing to Google Play and the App Store, leading a 10-person team as backend architect.</p>
       </div>
     </div>
   </section>
@@ -821,7 +864,7 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
     <div class="sec-head">
       <div>
         <h2 class="sec-title" data-scramble>What everyone assumed</h2>
-        <p class="sec-sub">Six production problems. In each one, the whole team had already agreed on the wrong cause — or hadn't seen there was one. The last one you can run yourself.</p>
+        <p class="sec-sub">Eight production problems. In each one, the team had already agreed on the wrong cause — or hadn't seen there was one. The last one you can run yourself.</p>
       </div>
     </div>
 
@@ -830,30 +873,30 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
       <article class="case open">
         <button class="case-hd" aria-expanded="true">
           <span class="case-no">CASE 01</span>
-          <span class="case-ttl">The revenue leak nobody could see</span>
+          <span class="case-ttl">A fraud engine from zero labelled data</span>
           <span class="case-org">Zeno · 2026</span>
           <span class="case-tog" aria-hidden="true"></span>
         </button>
         <div class="case-body"><div class="case-in">
-          <div class="beat"><h4>Symptom</h4><p>None visible. That was the problem — 2,000+ bikes and 180+ stations running 1,200+ swaps a day, and no way to tell a legitimate swap from a fraudulent one.</p></div>
+          <div class="beat"><h4>Symptom</h4><p>None visible. That was the problem — 2,000+ bikes, 7,000+ batteries and 180+ stations running 1,200+ swaps a day, and no way to tell a legitimate swap from a fraudulent one.</p></div>
           <div class="beat"><h4>Assumed</h4><p>That losses were noise in the margins. There was no labelled fraud set, no baseline, and nothing to compare a bad swap against.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>The signal was already in the telemetry, uncorrelated. I designed an extensible rule engine from production data, correlating four to five telemetry signals per transaction.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Gave operations its first quantified view of fleet-wide fraud, measured by 33,000+ swaps screened in two weeks — 30+ cases confirmed, 600+ flagged for review. Automated warning notifications are the next layer in build.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>The signal was already in the data, uncorrelated. The engine detects battery-pack movement by set-differencing each bike's packs before and after every swap, reconciles in two passes so off-flow charges are never double-counted, and classifies through a five-step evidence ladder: station ledger, fast-charge history, billing records.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>33,000+ swaps screened in the first two weeks, 30+ fraud cases confirmed, 600+ flagged. Every rule was proven before it touched a customer: a 0.43% false-positive rate sized across 45,295 events, staged physical fraud at live stations caught end to end, and a rollout that changed exactly 2 of 1,228 rechecked movements with zero false reclassifications.</p></div>
         </div></div>
       </article>
 
       <article class="case open">
         <button class="case-hd" aria-expanded="true">
           <span class="case-no">CASE 02</span>
-          <span class="case-ttl">The cost flaw caught before it was built</span>
+          <span class="case-ttl">10,978 kWh nobody was billing</span>
           <span class="case-org">Zeno · 2026</span>
           <span class="case-tog" aria-hidden="true"></span>
         </button>
         <div class="case-body"><div class="case-in">
-          <div class="beat"><h4>Symptom</h4><p>A Partner API architecture, planned and approved, about to go into build.</p></div>
-          <div class="beat"><h4>Assumed</h4><p>That the design was settled. Nobody had costed what it would do to the run-rate.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>The data flow it specified would have carried a projected 80–85% higher cloud run-rate. I raised it unprompted and re-architected it as a dual-mode pull/push service in FastAPI across EC2 and Azure Event Hubs, with retry caching and lookup-table optimisation.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Avoided a projected 80–85% higher cloud run-rate, by replacing the design before a line of it was built — delivered in three days against a three-week estimate.</p></div>
+          <div class="beat"><h4>Symptom</h4><p>Energy going out through the stations that never came back as revenue.</p></div>
+          <div class="beat"><h4>Assumed</h4><p>That billing was right. And on production data it mostly was — I proved the formula 99.4% accurate.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>The other 0.6% was ~4,600 "orphan" swaps every three months that fell outside the billing flow entirely — plus a loophole riders could use to game the formula.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>Sized a ~10,978 kWh revenue leak per quarter, wrote the CTO decision document comparing the options, and shipped the fix behind a feature flag. Separately root-caused 5 linked billing defects behind wrong home-charge bills, quantified 8,268 points of refunds and backfilled 16 customers.</p></div>
         </div></div>
       </article>
 
@@ -865,16 +908,46 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
           <span class="case-tog" aria-hidden="true"></span>
         </button>
         <div class="case-body"><div class="case-in">
-          <div class="beat"><h4>Symptom</h4><p>Co-located services starved of CPU, unable to execute reliably on a box a core service was quietly dominating.</p></div>
+          <div class="beat"><h4>Symptom</h4><p>The service that authorizes every swap sat at 40% average and 65% peak CPU, starving every service co-located with it.</p></div>
           <div class="beat"><h4>Assumed</h4><p>Everyone had a favourite suspect. Optimisation targets were being picked from intuition, not measurement.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>Nobody had sampled the box over time. I built a pidstat watcher sampling across three separate days and time windows, which named the real offenders and moved the team from assumption-based targets to data-driven ones.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Cut the core service from 40% average and 65% peak CPU to 1.1% and 6.7%, freeing the co-located services that had been starved.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>Profiled with pidstat across three days instead of guessing. It was five things, not one: non-persistent SQLite (persistent + WAL alone cut CPU 13.8×), checks that belonged in an in-memory bloom filter, audit-log writes on the hot path, multi-pass blacklist queries, and a poller spinning ~19,000 loops a second per worker.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>40% / 65% → 1.1% / 6.7% CPU. Audit writes now go through a bounded async queue committing 500-row batches. Shipped in three risk tiers, each behind a kill switch — and closed a fail-open security bug and a race that could install a stale blacklist filter on the way.</p></div>
         </div></div>
       </article>
 
       <article class="case open">
         <button class="case-hd" aria-expanded="true">
           <span class="case-no">CASE 04</span>
+          <span class="case-ttl">The commands that were never applied</span>
+          <span class="case-org">Zeno · 2026</span>
+          <span class="case-tog" aria-hidden="true"></span>
+        </button>
+        <div class="case-body"><div class="case-in">
+          <div class="beat"><h4>Symptom</h4><p>Billing and the IoT command server disagreed about 51 devices. Two sources of truth, drifting apart.</p></div>
+          <div class="beat"><h4>Assumed</h4><p>That a blacklist command, once sent, had landed on the device.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>Blacklist commands were being silently dropped for customers without an IMEI. No error, no retry, no record.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>Drift cut from 51 devices to 1. First a reconcile tool with safety gates, write pacing and abort-on-failure; then an automated catch-up worker that has applied 1,246 overrides and repaired 17 devices in production. Mutation testing proves every guard matters.</p></div>
+        </div></div>
+      </article>
+
+      <article class="case open">
+        <button class="case-hd" aria-expanded="true">
+          <span class="case-no">CASE 05</span>
+          <span class="case-ttl">The handshake that took the fleet down</span>
+          <span class="case-org">Zeno · 2026</span>
+          <span class="case-tog" aria-hidden="true"></span>
+        </button>
+        <div class="case-body"><div class="case-in">
+          <div class="beat"><h4>Symptom</h4><p>A fleet-wide outage. nginx pinned at 100% CPU.</p></div>
+          <div class="beat"><h4>Assumed</h4><p>Traffic. Something outside the system pushing too hard on it.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>The devices themselves: a retry storm whose mutual-TLS handshakes were doing all the burning, kept alive by a timeout that fed the loop.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>Led the RCA and fixed TLS session caching plus the timeout. After a separate disk-full incident, fixed 12 resource-exhaustion issues across 16 files and left a post-deploy soak monitor behind.</p></div>
+        </div></div>
+      </article>
+
+      <article class="case open">
+        <button class="case-hd" aria-expanded="true">
+          <span class="case-no">CASE 06</span>
           <span class="case-ttl">The restart that had become a ritual</span>
           <span class="case-org">Zeno · 2026</span>
           <span class="case-tog" aria-hidden="true"></span>
@@ -882,57 +955,58 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
         <div class="case-body"><div class="case-in">
           <div class="beat"><h4>Symptom</h4><p>Three to four emergency production restarts every week, indefinitely.</p></div>
           <div class="beat"><h4>Assumed</h4><p>Load. Restarting the box had quietly become part of the team's routine.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>A file-descriptor leak in a hot path — found by auditing the full code path, accelerated by an internal AI code-analysis agent I built for the job.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Eliminated 3–4 emergency restarts a week, with zero recurrences since, by shipping the fix overnight.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>A file-descriptor leak in a hot path — found by auditing the full code path, accelerated by an AI code-analysis agent I built for the job.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>Ended 3–4 emergency restarts a week. Zero recurrences since.</p></div>
         </div></div>
       </article>
 
       <article class="case open">
         <button class="case-hd" aria-expanded="true">
-          <span class="case-no">CASE 05</span>
-          <span class="case-ttl">19 GB, gone</span>
+          <span class="case-no">CASE 07</span>
+          <span class="case-ttl">The cost flaw caught before it was built</span>
           <span class="case-org">Zeno · 2026</span>
           <span class="case-tog" aria-hidden="true"></span>
         </button>
         <div class="case-body"><div class="case-in">
-          <div class="beat"><h4>Symptom</h4><p>EC2 disk exhausted. Co-located Python services starving. Data being lost.</p></div>
-          <div class="beat"><h4>Assumed</h4><p>The instance was undersized. Add disk, move on.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>Runaway SQLite WAL growth driven by incorrect checkpointing and write patterns.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Recovered 19 GB of disk and stopped the data loss, by correcting the checkpointing and adding a scheduled disk-audit script emitting structured diagnostics for automated triage.</p></div>
+          <div class="beat"><h4>Symptom</h4><p>A Partner API architecture, planned and approved, about to go into build.</p></div>
+          <div class="beat"><h4>Assumed</h4><p>That the design was settled. Nobody had costed what it would do to the run-rate.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>The data flow it specified would have carried a projected 80–85% higher cloud run-rate. I raised it unprompted and re-architected it as a dual-mode pull/push FastAPI service across EC2 and Azure Event Hubs.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>Avoided a projected 80–85% higher cloud run-rate, delivered in 3 days against a 3-week estimate. Later hardened the M-KOPA integration — silent failed publishes, a WebSocket leak, a compound-cursor pagination fix — under a 431-line regression suite.</p></div>
         </div></div>
       </article>
 
-      <article class="case open" id="case-slow">
+      <article class="case open" id="case-push">
         <button class="case-hd" aria-expanded="true">
-          <span class="case-no">CASE 06</span>
-          <span class="case-ttl">"The app is slow" <em class="runnable">runnable</em></span>
-          <span class="case-org">Infuse · UMAI</span>
+          <span class="case-no">CASE 08</span>
+          <span class="case-ttl">The event loop that kept stopping <em class="runnable">runnable</em></span>
+          <span class="case-org">Zeno · 2026</span>
           <span class="case-tog" aria-hidden="true"></span>
         </button>
         <div class="case-body"><div class="case-in">
-          <div class="beat"><h4>Symptom</h4><p>A long-standing performance complaint on the platform's heaviest views.</p></div>
-          <div class="beat"><h4>Assumed</h4><p>A front-end problem. Therefore, the front-end team's problem.</p></div>
-          <div class="beat"><h4>Root cause</h4><p>Two independent causes: unbatched backend queries, and re-rendering component trees behind an oversized bundle. Profiling found both.</p></div>
-          <div class="beat hit"><h4>Result</h4><p>Restored responsiveness on the platform's heaviest views, measured at ~40% faster request paths, by fixing both sides of the handoff myself rather than passing half of it back.</p></div>
+          <div class="beat"><h4>Symptom</h4><p>Mobile-app push notifications arriving late, and an async service freezing for up to 7,659 ms at a time.</p></div>
+          <div class="beat"><h4>Assumed</h4><p>That the push provider was the slow part.</p></div>
+          <div class="beat"><h4>Root cause</h4><p>Ours. Every send set up its own auth token and HTTP session, and token refresh ran on the event loop — blocking everything else while it did.</p></div>
+          <div class="beat hit"><h4>Result</h4><p>42.8× faster notifications and event-loop stalls cut from 7,659 ms to 16 ms, by sharing the token and session and moving refresh off the loop. Added dead-connection recovery, fixed a thread leak, grew the suite to 90 tests.</p></div>
         </div>
 
         <div class="race" id="race">
           <div class="race-hd">
-            <p class="race-note">An illustration of the two request paths at the 40% difference the fix actually produced. The shape is real, the milliseconds are indicative. Nothing on this page slows down &mdash; the work stays inside this panel.</p>
+            <p class="race-note">An illustration of the two send paths at the 42.8&times; the fix actually produced. The ratio is real, the milliseconds are indicative. Nothing on this page slows down &mdash; the work stays inside this panel.</p>
             <button type="button" class="btn race-run" id="raceRun"><span>Run the comparison</span><span class="arw">&rarr;</span></button>
           </div>
           <div class="race-grid">
             <div class="lane" data-lane="before">
-              <div class="lane-hd"><span>Before &middot; unbatched</span><b id="raceBeforeMs">&mdash;</b></div>
+              <div class="lane-hd"><span>Before &middot; session per send</span><b id="raceBeforeMs">&mdash;</b></div>
               <div class="track" id="trackBefore"></div>
-              <p class="lane-sub">One round trip per row, serialised behind an oversized bundle.</p>
+              <p class="lane-sub">New token and HTTP session for every notification, refresh blocking the loop.</p>
             </div>
             <div class="lane" data-lane="after">
-              <div class="lane-hd"><span>After &middot; batched</span><b id="raceAfterMs">&mdash;</b></div>
+              <div class="lane-hd"><span>After &middot; shared session</span><b id="raceAfterMs">&mdash;</b></div>
               <div class="track" id="trackAfter"></div>
-              <p class="lane-sub">Batched query, trimmed bundle, no redundant re-render.</p>
+              <p class="lane-sub">One token, one session, refresh off the loop. Sends go out together.</p>
             </div>
           </div>
+        </div>
         </div>
       </article>
 
@@ -943,8 +1017,8 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
   <section class="sec" id="path" data-sec="path">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title" data-scramble>Five years, four rooms</h2>
-        <p class="sec-sub">Associate to engineering lead, without leaving production.</p>
+        <h2 class="sec-title" data-scramble>Six years, two rooms</h2>
+        <p class="sec-sub">Intern to engineering lead on one product, promoted three times. Then senior at Zeno, owning the money path.</p>
       </div>
     </div>
 
@@ -954,33 +1028,40 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
       <div class="role" data-rise>
         <div class="role-meta">
           <div class="role-top"><h3 class="role-co">Zeno</h3><span class="role-when">Dec 2025 — Present · Remote</span></div>
-          <div class="role-title">Senior Software Engineer · EV Infrastructure</div>
+          <div class="role-title">Senior Software Engineer · EV battery-swap infrastructure</div>
         </div>
-        <p class="role-line">Gave operations its first quantified view of fleet-wide fraud — 33,000+ swaps screened, 30+ cases confirmed in two weeks — by building the platform's first swap-fraud detection system across 2,000+ bikes and 180+ stations. Avoided a projected 80–85% higher cloud run-rate by catching a cost flaw in a planned Partner API before build. Cut a core service from 40% average and 65% peak CPU to 1.1% and 6.7%, freeing co-located services, by sampling the box with a pidstat watcher instead of guessing. Eliminated 3–4 emergency restarts a week, recovered 19 GB of disk, and cut release work from 10–20 manual minutes to zero-touch by standing up the organisation's first CI/CD platform with automated rollback. Removed Consul from the deployment topology by replacing LiteFS's leasing with a lighter custom layer in Go, and secured ~200 users across four enterprise partners with unified Microsoft and Google SSO behind backend RBAC.</p>
+        <p class="role-scale">East Africa · 2,000+ e-bikes · 7,000+ batteries · 180+ swap stations · 1,200+ swaps/day · Python, Go, SQLite/LiteFS, AWS</p>
+        <div class="role-stats">
+          <div><b>33K+</b><span>Swaps screened for fraud, first 2 weeks</span></div>
+          <div><b>~10,978</b><span>kWh a quarter unbilled, found &amp; fixed</span></div>
+          <div><b>40→1.1%</b><span>CPU, swap-authorization service</span></div>
+          <div><b>42.8×</b><span>Faster push notifications</span></div>
+        </div>
+        <ul class="role-pillars">
+          <li><i>Revenue</i><p>Built the first <b>fraud-detection engine</b> from zero labelled data. Found <b>~4,600 unbilled swaps</b> a quarter. Fixed 5 linked billing defects, backfilled 16 customers. Designed multi-country dynamic pricing.</p></li>
+          <li><i>Performance</i><p>Swap-auth CPU <b>−97%</b> (SQLite WAL, bloom filters, batched async writes), shipped behind kill switches. Event-loop stalls <b>7,659 → 16 ms</b>.</p></li>
+          <li><i>Reliability</i><p>Ended a billing ↔ IoT split-brain: <b>51 → 1</b> drifting devices. Lead outage RCAs: mTLS retry storm, disk-full, an FD leak behind 3–4 restarts a week — <b>0 since</b>.</p></li>
+          <li><i>Platform</i><p>Partner API redesign avoided an <b>80–85%</b> higher cloud run-rate, in 3 days vs 3 weeks. First CI/CD in the org, <b>1–2 engineer-days</b> saved per release. Replaced Consul with custom Go leasing for LiteFS.</p></li>
+        </ul>
       </div>
 
       <div class="role" data-rise>
         <div class="role-meta">
-          <div class="role-top"><h3 class="role-co">Infuse — useMango AI</h3><span class="role-when">Jul 2024 — Oct 2025 · Goa</span></div>
-          <div class="role-title">Senior Software Engineer &amp; Engineering Lead</div>
+          <div class="role-top"><h3 class="role-co">Infuse — useMango</h3><span class="role-when">Feb 2021 — Oct 2025 · Remote</span></div>
+          <div class="role-title">Low-code test automation platform · Intern → Engineering Lead</div>
         </div>
-        <p class="role-line">Raised platform throughput 40% and cut execution failures on a low-code test automation platform running thousands of daily executions, by decomposing the backend into Python microservices and event-driven pipelines on DynamoDB and SQS. Delivered 90% of MVP scope across five consecutive sprints by leading three engineers through lean planning and tight scope control, owning 1:1s and growth plans. Shipped two AI proofs of concept two months ahead of a three-month deadline, and set the backend hiring bar by running 70+ technical interviews.</p>
-      </div>
-
-      <div class="role" data-rise>
-        <div class="role-meta">
-          <div class="role-top"><h3 class="role-co">Infuse — useMango Classic</h3><span class="role-when">Jul 2022 — Jun 2024 · Goa</span></div>
-          <div class="role-title">Software Engineer</div>
+        <p class="role-trail">Intern → Associate → Software Engineer → <b>Senior Engineer &amp; Lead</b> · 3 promotions in under 5 years</p>
+        <div class="role-stats">
+          <div><b>+40%</b><span>Platform throughput</span></div>
+          <div><b>30→85%</b><span>SLA compliance in 3 months</span></div>
+          <div><b>1h→15m</b><span>Batch job time</span></div>
+          <div><b>70+</b><span>Technical interviews run</span></div>
         </div>
-        <p class="role-line">Cut manual triage overhead 70% on a Python/Ruby engine running 1000+ daily executions, by decomposing a monolith into containerised microservices with real observability. Raised SLA compliance from 30% to 85% in three months by leading a five-engineer support team through systematic incident-response work. Cut batch completion from 1 hour to under 15 minutes by re-engineering execution with asyncio and multi-threaded orchestration.</p>
-      </div>
-
-      <div class="role" data-rise>
-        <div class="role-meta">
-          <div class="role-top"><h3 class="role-co">Infuse</h3><span class="role-when">Feb 2021 — Jun 2022 · Goa</span></div>
-          <div class="role-title">Associate Software Engineer</div>
-        </div>
-        <p class="role-line">Cut runtime failures 40% in Windows test software handling 100+ concurrent test cases, by diagnosing and resolving threading deadlocks across the suite. Made screenshotting 10–15% faster by building a Ruby tool for it, then cut its memory footprint and latency further by porting it to a C++ DLL.</p>
+        <ul class="role-pillars">
+          <li><i>Lead · 24–25</i><p>Split UMAI into Python microservices and event pipelines on DynamoDB/SQS. Led 3 engineers to <b>90% of MVP scope</b> over 5 sprints. Shipped 2 AI proofs of concept <b>2 months early</b>. Codified infra in AWS CDK.</p></li>
+          <li><i>SWE · 22–24</i><p>Led a 5-engineer support team to <b>85% SLA</b>. Rebuilt test execution on asyncio. Cut manual triage <b>70%</b> with containerised microservices and real observability.</p></li>
+          <li><i>Associate · 21–22</i><p>Cut runtime failures <b>40%</b> by resolving threading deadlocks across 100+ concurrent test cases in Python, Ruby and C++.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -990,7 +1071,7 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
     <div class="sec-head">
       <div>
         <h2 class="sec-title" data-scramble>Shipped, not sketched</h2>
-        <p class="sec-sub">Five things running outside a job description: a consumer platform, two live storefronts, an internal healthcare CRM, and an agent doing real client work.</p>
+        <p class="sec-sub">Five things running outside a job description: a consumer platform, an agent doing real client work, an internal healthcare CRM, and two live storefronts.</p>
       </div>
     </div>
 
@@ -1006,9 +1087,35 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
         <p class="metric-note" style="margin-top:1.6rem">Project Lead &amp; Backend Architect&nbsp;· Design by client&nbsp;· FastAPI&nbsp;· AWS&nbsp;· MongoDB</p>
       </div>
       <ul>
-        <li><i>01</i><p>Built a custom payment SDK wrapping Razorpay to power the subscription model — one abstraction handling checkout, webhook reconciliation and subscription state across Android, iOS and web.</p></li>
-        <li><i>02</i><p>Architected and scaled a multi-service platform — e-commerce, video reels, job listings and real-time chat — to 1000+ active beta users at 99% uptime across app and webapp, owning end-to-end backend design against a client-provided design spec.</p></li>
+        <li><i>01</i><p>Architected a multi-service B2B/B2C platform — commerce, short-form video, job listings and real-time chat — and scaled it to 1000+ beta users at 99% uptime on Google Play, the App Store and web.</p></li>
+        <li><i>02</i><p>Built a custom payment SDK wrapping Razorpay to power the subscription model — one abstraction handling checkout, webhook reconciliation and subscription state across Android, iOS and web.</p></li>
         <li><i>03</i><p>Led a 10-person cross-functional team across frontend, backend and mobile.</p></li>
+      </ul>
+    </div>
+
+    <div class="proj" data-rise>
+      <div>
+        <h3 class="proj-name">Social<br>Agent</h3>
+        <span class="proj-badge"><span class="dot"></span> In production for clients</span>
+        <p class="metric-note" style="margin-top:1.4rem">Creator&nbsp;· Claude&nbsp;· Higgsfield&nbsp;· Nano&nbsp;Banana&nbsp;· Context-driven skills</p>
+      </div>
+      <ul>
+        <li><i>01</i><p>A production agent that generates client social posts end to end — copy and imagery together, not a text generator with stock pictures bolted on.</p></li>
+        <li><i>02</i><p>Orchestrates Claude, Higgsfield and Nano Banana behind context-driven skills with real brand-voice constraints, on live client work rather than as a demo.</p></li>
+        <li><i>03</i><p>Same instinct as the AI code-analysis agent that isolated the file-descriptor leak: agents are leverage I build for myself, then point at real work.</p></li>
+      </ul>
+    </div>
+
+    <div class="proj" data-rise>
+      <div>
+        <h3 class="proj-name">Lifesave<br>CRM</h3>
+        <span class="proj-badge"><span class="dot" style="animation:none"></span> Internal tool, in use</span>
+        <p class="metric-note" style="margin-top:1.4rem">Full-stack build&nbsp;· FastAPI&nbsp;· React Native&nbsp;· Push&nbsp;notifications&nbsp;· Payments</p>
+      </div>
+      <ul>
+        <li><i>01</i><p>A custom CRM and payment tool built end to end for Lifesave Healthcare — backend in Python FastAPI, mobile frontend in React Native.</p></li>
+        <li><i>02</i><p>Push notifications wired through the full stack so staff get real-time updates on records and payment events, not a dashboard they have to remember to check.</p></li>
+        <li><i>03</i><p>No off-the-shelf CRM underneath — data model, workflows and payment handling are all purpose-built for how the clinic actually operates.</p></li>
       </ul>
     </div>
 
@@ -1044,32 +1151,6 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
         <li><i>03</i><p>Different discipline from Aqtiko: there the design was mine too, here the job was making someone else's design real in code.</p></li>
       </ul>
     </div>
-
-    <div class="proj" data-rise>
-      <div>
-        <h3 class="proj-name">Lifesave<br>CRM</h3>
-        <span class="proj-badge"><span class="dot" style="animation:none"></span> Internal tool, in use</span>
-        <p class="metric-note" style="margin-top:1.4rem">Full-stack build&nbsp;· FastAPI&nbsp;· React Native&nbsp;· Push&nbsp;notifications&nbsp;· Payments</p>
-      </div>
-      <ul>
-        <li><i>01</i><p>A custom CRM and payment tool built end to end for Lifesave Healthcare — backend in Python FastAPI, mobile frontend in React Native.</p></li>
-        <li><i>02</i><p>Push notifications wired through the full stack so staff get real-time updates on records and payment events, not a dashboard they have to remember to check.</p></li>
-        <li><i>03</i><p>No off-the-shelf CRM underneath — data model, workflows and payment handling are all purpose-built for how the clinic actually operates.</p></li>
-      </ul>
-    </div>
-
-    <div class="proj" data-rise>
-      <div>
-        <h3 class="proj-name">Social<br>Agent</h3>
-        <span class="proj-badge"><span class="dot"></span> In production for clients</span>
-        <p class="metric-note" style="margin-top:1.4rem">Agent orchestration&nbsp;· Tool use&nbsp;· Structured output&nbsp;· Image generation</p>
-      </div>
-      <ul>
-        <li><i>01</i><p>An agent that produces client social posts end to end — copy and imagery together, not a text generator with stock pictures bolted on.</p></li>
-        <li><i>02</i><p>Runs on live client work rather than as a demo, which means it has to handle brand voice, format constraints and the failure modes that only appear once real people depend on the output.</p></li>
-        <li><i>03</i><p>Same instinct as the AI code-analysis agent that helped isolate the file-descriptor leak: agents are leverage I build for myself, then point at real work.</p></li>
-      </ul>
-    </div>
   </section>
 
   <!-- ═══ 06 · STACK ══════════════════════════════════════ -->
@@ -1083,25 +1164,25 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
 
     <div class="skills">
       <div class="skrow" data-rise><h3>Languages</h3><div class="chips">
-        <span class="chip key">Python</span><span class="chip key">Go</span><span class="chip key">SQL</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Ruby</span><span class="chip">C</span><span class="chip">C#</span><span class="chip">Groovy</span><span class="chip">VBScript</span>
+        <span class="chip key">Python</span><span class="chip key">Go</span><span class="chip key">SQL</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Ruby</span>
       </div></div>
       <div class="skrow" data-rise><h3>Backend</h3><div class="chips">
-        <span class="chip key">FastAPI</span><span class="chip">Flask</span><span class="chip">Django</span><span class="chip key">asyncio</span><span class="chip">REST</span><span class="chip">GraphQL</span><span class="chip">gRPC</span><span class="chip">WebSockets</span><span class="chip key">Microservices</span><span class="chip key">Event-driven architecture</span><span class="chip key">Distributed systems</span><span class="chip">Performance profiling</span><span class="chip">Pytest</span>
+        <span class="chip key">FastAPI</span><span class="chip key">asyncio</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">REST</span><span class="chip">gRPC</span><span class="chip">WebSockets</span><span class="chip key">Event-driven microservices</span><span class="chip key">Distributed systems</span><span class="chip">Pytest</span><span class="chip">Playwright</span>
       </div></div>
       <div class="skrow" data-rise><h3>Data</h3><div class="chips">
-        <span class="chip key">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">DynamoDB</span><span class="chip">Redis</span><span class="chip">MySQL</span><span class="chip key">SQLite</span><span class="chip">Query optimisation</span><span class="chip key">LiteFS replication</span>
-      </div></div>
-      <div class="skrow" data-rise><h3>AI &amp; Agents</h3><div class="chips">
-        <span class="chip key">Anthropic API</span><span class="chip key">OpenAI API</span><span class="chip key">Agent orchestration</span><span class="chip key">MCP</span><span class="chip">Tool use</span><span class="chip">Structured output</span><span class="chip">Context engineering</span><span class="chip">LangChain</span><span class="chip">AI-assisted debugging</span>
+        <span class="chip key">PostgreSQL</span><span class="chip key">SQLite (WAL)</span><span class="chip key">LiteFS</span><span class="chip">DynamoDB</span><span class="chip">Redis</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLAlchemy</span><span class="chip">Distributed replication</span>
       </div></div>
       <div class="skrow" data-rise><h3>Cloud &amp; Infra</h3><div class="chips">
-        <span class="chip key">AWS EC2</span><span class="chip">S3</span><span class="chip key">SQS</span><span class="chip">Lambda</span><span class="chip">IAM</span><span class="chip">Cognito</span><span class="chip">CloudWatch</span><span class="chip">CodePipeline</span><span class="chip">Azure Event Hubs</span><span class="chip">RabbitMQ</span><span class="chip key">Terraform</span><span class="chip">OpenTofu</span><span class="chip">AWS CDK</span><span class="chip key">Docker</span><span class="chip key">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">Observability</span>
+        <span class="chip key">AWS EC2</span><span class="chip">Lambda</span><span class="chip">S3</span><span class="chip key">SQS</span><span class="chip">IAM</span><span class="chip">Cognito</span><span class="chip">CloudWatch</span><span class="chip key">Terraform</span><span class="chip">AWS CDK</span><span class="chip key">Docker</span><span class="chip key">nginx</span><span class="chip">Linux</span><span class="chip key">GitHub Actions</span><span class="chip">Azure Event Hubs</span>
       </div></div>
-      <div class="skrow" data-rise><h3>Web</h3><div class="chips">
-        <span class="chip">React</span><span class="chip">Vue</span><span class="chip">SPA architecture</span><span class="chip">Bundle optimisation</span><span class="chip">Shopify Liquid</span><span class="chip">Metafields</span>
+      <div class="skrow" data-rise><h3>Reliability &amp; Security</h3><div class="chips">
+        <span class="chip key">Profiling</span><span class="chip key">Incident response &amp; RCA</span><span class="chip key">Kill switches &amp; feature flags</span><span class="chip">Mutation testing</span><span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">mTLS</span><span class="chip">OAuth 2.0</span><span class="chip">SSO</span><span class="chip">RBAC</span><span class="chip">JWT</span>
       </div></div>
-      <div class="skrow" data-rise><h3>Quality &amp; Lead</h3><div class="chips">
-        <span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip key">Incident response</span><span class="chip key">Code review</span><span class="chip key">Mentoring</span><span class="chip">Sprint planning</span><span class="chip">Architecture reviews</span><span class="chip key">OAuth 2.0 / SSO</span><span class="chip">RBAC</span><span class="chip">JWT</span>
+      <div class="skrow" data-rise><h3>AI Engineering</h3><div class="chips">
+        <span class="chip key">Anthropic API</span><span class="chip">OpenAI API</span><span class="chip key">Agent orchestration</span><span class="chip">Tool use</span><span class="chip key">MCP</span><span class="chip">Context engineering</span>
+      </div></div>
+      <div class="skrow" data-rise><h3>Lead</h3><div class="chips">
+        <span class="chip key">Decision docs</span><span class="chip key">Code review</span><span class="chip">Architecture reviews</span><span class="chip key">Hiring</span><span class="chip">Mentoring</span><span class="chip">1:1s &amp; growth plans</span><span class="chip">Sprint planning</span>
       </div></div>
     </div>
   </section>
@@ -1116,6 +1197,24 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
     </div>
 
     <div class="signals">
+      <div class="sig" data-rise>
+        <span class="sig-k">Trajectory</span>
+        <span class="sig-v">Promoted three times in under five years</span>
+        <p>Intern → Associate → Software Engineer → Senior Engineer &amp; Lead at Infuse, Feb 2021 – Oct 2025. Then Senior Software Engineer at Zeno.</p>
+      </div>
+
+      <div class="sig" data-rise>
+        <span class="sig-k">Hiring &amp; leadership</span>
+        <span class="sig-v">70+ technical interviews conducted</span>
+        <p>Set how the organisation evaluated backend candidates. Managed a 5-engineer team and led a 3-engineer team, owning 1:1s, performance reviews and growth plans.</p>
+      </div>
+
+      <div class="sig" data-rise>
+        <span class="sig-k">Paper trail</span>
+        <span class="sig-v">The documents teams decide on</span>
+        <p>CTO decision docs, an 8-repo implementation spec, RCAs for production outages, QA sign-offs, architecture diagrams, and an 18-finding senior code review.</p>
+      </div>
+
       <div class="sig" data-rise>
         <span class="sig-k">English proficiency · EF SET</span>
         <span class="sig-v">C1 / C2 Advanced — 90 / 100</span>
@@ -1134,12 +1233,6 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
       </div>
 
       <div class="sig" data-rise>
-        <span class="sig-k">Hiring &amp; leadership</span>
-        <span class="sig-v">70+ technical interviews conducted</span>
-        <p>Across the organisation, shaping how backend candidates were evaluated. Led teams of three and five engineers, owning 1:1s, performance reviews and growth plans.</p>
-      </div>
-
-      <div class="sig" data-rise>
         <span class="sig-k">Education</span>
         <span class="sig-v">MCA — Goa University</span>
         <p>Master of Computer Applications, Goa Business School, 2018–2021 · GPA 7.9/10. B.Sc. Electronics, St. Xavier's College Mapusa, 2015–2018 · GPA 9.0/10, Distinction.</p>
@@ -1151,6 +1244,7 @@ footer{border-top:var(--rule);padding:1.6rem 0;display:flex;justify-content:spac
   <section class="sec contact" id="contact" data-sec="contact">
     <h2 class="display contact-h" data-rise>Let's build<br>something that<br>doesn't need<br><em>restarting.</em></h2>
     <p class="sec-sub" data-rise style="margin-top:1.5rem">Open to senior backend and engineering lead roles, remote or relocating. If something in production is quietly costing you money, that's the conversation I'd start with.</p>
+    <p class="sec-sub" data-rise>Goa, India (UTC+5:30) · remote-first since 2021 · overlaps US Eastern until 12pm ET and the full EU workday.</p>
 
     <div class="contact-grid">
       <a class="cc" href="mailto:vinayvprabhu67@gmail.com"><span>Email</span><b>vinayvprabhu67@gmail.com</b></a>
@@ -1221,56 +1315,80 @@ if (REDUCED) document.body.classList.add('no-motion');
   if (!cv) return;
   const ctx = cv.getContext('2d');
 
+  /* Real topology, generic role names only — public page, so no
+     hostnames, ports or internal service names. Lanes read left→right. */
   const LAYOUTS = {
     wide: {
-      w: 620, h: 380, maxH: 460,
+      w: 620, h: 340, maxH: 440,
+      lanes: [
+        {x:  8, label:'EDGE'}, {x:150, label:'INGRESS'},
+        {x:322, label:'CORE'}, {x:494, label:'DOWNSTREAM'}
+      ],
       nodes: [
-        {id:'partner', label:'PARTNER API',  x:  8, y: 48, w:108, h:36},
-        {id:'client',  label:'SPA CLIENT',   x:  8, y:150, w:108, h:36},
-        {id:'hub',     label:'EVENT HUBS',   x:  8, y:252, w:108, h:36},
-        {id:'api',     label:'FASTAPI',      x:175, y:145, w:115, h:42, primary:true},
-        {id:'sqs',     label:'SQS',          x:350, y: 45, w: 95, h:36},
-        {id:'worker',  label:'WORKERS',      x:350, y:215, w: 95, h:36},
-        {id:'pg',      label:'POSTGRESQL',   x:505, y: 20, w:107, h:36},
-        {id:'ddb',     label:'DYNAMODB',     x:505, y:130, w:107, h:36},
-        {id:'redis',   label:'REDIS',        x:505, y:240, w:107, h:36},
-        {id:'agent',   label:'LLM AGENT',    x:175, y:292, w:115, h:36}
+        {id:'bikes',    label:'E-BIKES',       x:  8, y: 60, w:100, h:36},
+        {id:'stations', label:'STATIONS',      x:  8, y:168, w:100, h:36},
+        {id:'app',      label:'MOBILE APP',    x:  8, y:276, w:100, h:36},
+        {id:'nginx',    label:'NGINX \u00b7 mTLS', x:150, y:165, w:125, h:42, primary:true},
+        {id:'swapauth', label:'SWAP AUTH',     x:322, y: 28, w:110, h:36},
+        {id:'billing',  label:'BILLING',       x:322, y:112, w:110, h:36},
+        {id:'iot',      label:'IoT CMD',       x:322, y:212, w:110, h:36},
+        {id:'scanner',  label:'SCANNER',       x:322, y:296, w:110, h:36},
+        {id:'litefs',   label:'SQLITE/LITEFS', x:494, y: 28, w:118, h:36},
+        {id:'fraud',    label:'FRAUD ENGINE',  x:494, y:112, w:118, h:36},
+        {id:'partner',  label:'PARTNER API',   x:494, y:196, w:118, h:36}
       ],
       edges: [
-        {a:'partner',b:'api',    dir:'h', r:.34, rate:1500, sp:120},
-        {a:'client', b:'api',    dir:'h', r:.50, rate:1700, sp:125},
-        {a:'hub',    b:'api',    dir:'h', r:.68, rate:2100, sp:110},
-        {a:'api',    b:'sqs',    dir:'h', r:.50, rate:1250, sp:135},
-        {a:'api',    b:'ddb',    dir:'h', r:.25, rate:2600, sp:125},
-        {a:'sqs',    b:'worker', dir:'v', r:.50, rate:1400, sp:120},
-        {a:'worker', b:'pg',     dir:'h', r:.50, rate:1700, sp:128},
-        {a:'worker', b:'ddb',    dir:'h', r:.35, rate:2300, sp:122},
-        {a:'worker', b:'redis',  dir:'h', r:.65, rate:1900, sp:130},
-        {a:'api',    b:'agent',  dir:'v', r:.50, rate:3400, sp: 95, dashed:true, both:true}
+        {a:'bikes',    b:'nginx',    dir:'h', r:.55, rate:1500, sp:120},
+        {a:'stations', b:'nginx',    dir:'h', r:.50, rate:1300, sp:125},
+        {a:'app',      b:'nginx',    dir:'h', r:.45, rate:2100, sp:110, both:true},
+        {a:'nginx',    b:'swapauth', dir:'h', r:.35, rate:1250, sp:135},
+        {a:'nginx',    b:'billing',  dir:'h', r:.50, rate:1500, sp:125},
+        {a:'nginx',    b:'iot',      dir:'h', r:.65, rate:2200, sp:120},
+        {a:'nginx',    b:'scanner',  dir:'h', r:.80, rate:2600, sp:120},
+        {a:'swapauth', b:'litefs',   dir:'h', r:.50, rate:1700, sp:128},
+        {a:'billing',  b:'fraud',    dir:'h', r:.50, rate:1900, sp:122},
+        {a:'billing',  b:'partner',  dir:'h', r:.30, rate:2400, sp:118},
+        {a:'billing',  b:'iot',      dir:'v', r:.50, rate:3000, sp: 95, dashed:true, both:true}
       ]
     },
     tall: {
-      w: 360, h: 690, maxH: 560,
+      w: 360, h: 616, maxH: 560,
+      lanes: [],
       nodes: [
-        {id:'partner', label:'PARTNER API', x:100, y:  8, w:160, h:50},
-        {id:'api',     label:'FASTAPI',     x:100, y:135, w:160, h:56, primary:true},
-        {id:'sqs',     label:'SQS',         x:  8, y:275, w:150, h:50},
-        {id:'ddb',     label:'DYNAMODB',    x:202, y:275, w:150, h:50},
-        {id:'worker',  label:'WORKERS',     x:100, y:410, w:160, h:50},
-        {id:'pg',      label:'POSTGRESQL',  x:  8, y:545, w:150, h:50},
-        {id:'agent',   label:'LLM AGENT',   x:202, y:545, w:150, h:50}
+        {id:'stations', label:'STATIONS',     x:  8, y:  8, w:150, h:50},
+        {id:'app',      label:'MOBILE APP',   x:202, y:  8, w:150, h:50},
+        {id:'nginx',    label:'NGINX \u00b7 mTLS', x:100, y:118, w:160, h:56, primary:true},
+        {id:'swapauth', label:'SWAP AUTH',    x:  8, y:236, w:150, h:50},
+        {id:'scanner',  label:'SCANNER',      x:202, y:236, w:150, h:50},
+        {id:'billing',  label:'BILLING',      x:100, y:346, w:160, h:50},
+        {id:'fraud',    label:'FRAUD ENGINE', x:  8, y:456, w:150, h:50},
+        {id:'partner',  label:'PARTNER API',  x:202, y:456, w:150, h:50},
+        {id:'iot',      label:'IoT CMD',      x:100, y:558, w:160, h:50}
       ],
       edges: [
-        {a:'partner',b:'api',    dir:'v', r:.5, rate:1600, sp:150},
-        {a:'api',    b:'sqs',    dir:'v', r:.5, rate:1400, sp:150},
-        {a:'api',    b:'ddb',    dir:'v', r:.5, rate:2100, sp:150},
-        {a:'sqs',    b:'worker', dir:'v', r:.5, rate:1500, sp:150},
-        {a:'ddb',    b:'worker', dir:'v', r:.5, rate:2400, sp:150},
-        {a:'worker', b:'pg',     dir:'v', r:.5, rate:1700, sp:150},
-        {a:'worker', b:'agent',  dir:'v', r:.5, rate:2900, sp:140, dashed:true}
+        {a:'stations', b:'nginx',    dir:'v', r:.5, rate:1500, sp:150},
+        {a:'app',      b:'nginx',    dir:'v', r:.5, rate:2100, sp:150, both:true},
+        {a:'nginx',    b:'swapauth', dir:'v', r:.5, rate:1400, sp:150},
+        {a:'nginx',    b:'scanner',  dir:'v', r:.5, rate:2400, sp:150},
+        {a:'nginx',    b:'billing',  dir:'v', r:.5, rate:1600, sp:150},
+        {a:'billing',  b:'fraud',    dir:'v', r:.5, rate:1900, sp:150},
+        {a:'billing',  b:'partner',  dir:'v', r:.5, rate:2300, sp:150},
+        {a:'billing',  b:'iot',      dir:'v', r:.5, rate:2900, sp:140, dashed:true, both:true}
       ]
     }
   };
+
+  function drawLanes(alpha){
+    if (!L.lanes.length || alpha <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha * .6;
+    ctx.fillStyle = THEME.label;
+    ctx.font = "500 9px 'JetBrains Mono', monospace";
+    ctx.letterSpacing = '0.2em';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    L.lanes.forEach(l => ctx.fillText(l.label, l.x, 4));
+    ctx.restore();
+  }
 
   let L, N, E, scale = 1, delivered = 0, shown = 0;
   const mouse = {x:0, y:0, tx:0, ty:0};
@@ -1411,30 +1529,34 @@ if (REDUCED) document.body.classList.add('no-motion');
      while it was failing, and what the fix did to that meter. The
      numbers are the same ones the Impact section reports. */
   const CASES = [
-    { no:'01', focus:['worker','ddb'], kind:'cost',
-      title:'The revenue leak nobody could see',
-      note:'Operations had no way to separate a fraudulent swap from a legitimate one. A rule engine correlating four to five telemetry signals per transaction screened 33,000+ swaps in two weeks and confirmed 30+ fraud cases.',
+    { no:'01', focus:['fraud','billing'], kind:'cost',
+      title:'A fraud engine from zero labelled data',
+      note:'No labelled fraud, no baseline. I built the platform\u2019s first swap-fraud detection engine: set-differencing every bike\u2019s battery packs across each swap, two-pass reconciliation, a five-step evidence ladder. First two weeks: 33,000+ swaps screened, 30+ cases confirmed.',
       from:'', val:'33K', unit:'+', label:'swaps screened in two weeks' },
-    { no:'02', focus:['partner'], kind:'cost', route:['partner','api'],
+    { no:'02', focus:['billing'], kind:'cost',
+      title:'10,978 kWh nobody was billing',
+      note:'The billing formula was 99.4% accurate on production data. The other 0.6% was ~4,600 orphan swaps a quarter going unbilled, plus a loophole riders could game. Sized it, wrote the CTO decision doc, shipped the fix behind a flag.',
+      from:'~', val:'10,978', unit:' kWh', label:'leak found, per quarter' },
+    { no:'03', focus:['swapauth'], kind:'fill', starve:['billing','scanner'],
+      title:'The service that was eating the box',
+      note:'The service authorizing every swap was starving its neighbours. Profiled with pidstat across three days, then: persistent SQLite + WAL (13.8\u00d7 alone), bloom-filter checks, batched async audit writes, a poller spinning ~19k loops/s. Three risk tiers, each behind a kill switch.',
+      from:'40% \u2192', val:'1.1', unit:'%', label:'average CPU, \u221297%' },
+    { no:'04', focus:['app','billing'], kind:'dual',
+      title:'The event loop that kept stopping',
+      note:'Every push notification built its own auth token and HTTP session, and token refresh ran on the event loop. Sharing both and moving refresh off the loop cut stalls from 7,659 ms to 16 ms.',
+      from:'', val:'42.8', unit:'\u00d7', label:'faster push notifications' },
+    { no:'05', focus:['billing','iot'], kind:'fill',
+      title:'The commands that were never applied',
+      note:'Billing and the IoT command server disagreed: blacklist commands were silently dropped for customers without an IMEI. A gated reconcile tool, then an automated catch-up worker: 1,246 overrides applied, 17 devices repaired.',
+      from:'51 \u2192', val:1, unit:'', label:'devices drifting from billing' },
+    { no:'06', focus:['partner'], kind:'cost',
       title:'The cost flaw caught before it was built',
       note:'A planned Partner API would have carried a run-rate 80\u201385% higher. I raised it unprompted and replaced the design with a dual-mode pull/push service, delivered in three days against a three-week estimate.',
       from:'\u2212', val:85, unit:'%', label:'projected run-rate avoided' },
-    { no:'03', focus:['api'], kind:'fill', starve:['worker','ddb'],
-      title:'The service that was eating the box',
-      note:'Co-located services were starved of CPU and could not execute reliably. A pidstat watcher sampling three separate days and time windows named the real offenders, replacing assumed optimisation targets with measured ones.',
-      from:'40% \u2192', val:'1.1', unit:'%', label:'average CPU, core service' },
-    { no:'04', focus:['api'], kind:'saw',
+    { no:'07', focus:['scanner'], kind:'saw',
       title:'The restart that had become a ritual',
-      note:'A file descriptor never closed on a hot path. The box got restarted three or four times a week until restarting it had stopped counting as an incident.',
-      from:'4 \u2192', val:0, unit:'', label:'restarts a week, since' },
-    { no:'05', focus:['worker'], kind:'fill', starve:['pg','redis'],
-      title:'Nineteen gigabytes nobody could account for',
-      note:'Runaway SQLite write-ahead log growth filled the disk and starved the services sharing it. The instance was not undersized; the checkpointing was wrong.',
-      from:'', val:19, unit:' GB', label:'disk recovered' },
-    { no:'06', focus:['api','client'], kind:'dual',
-      title:'The slowness that was never the front end',
-      note:'Everyone had agreed it was a front-end problem. Profiling found two causes on two sides of a handoff: unbatched queries here, an oversized bundle in the client.',
-      from:'+', val:40, unit:'%', label:'throughput recovered' }
+      note:'A file descriptor never closed on a hot path. The box got restarted three or four times a week until an AI code-analysis agent I built helped trace it. Zero recurrences since.',
+      from:'4 \u2192', val:0, unit:'', label:'restarts a week, since' }
   ];
 
   const CASE_MS = 7000, FAULT_MS = 4200;
@@ -1538,6 +1660,7 @@ if (REDUCED) document.body.classList.add('no-motion');
       e.prog = Math.max(0, Math.min(1, (t - start) / 520));
     });
 
+    drawLanes(Math.min(1, t / 600));
     E.forEach(drawEdge);
 
     if (t > 1350){
@@ -1593,6 +1716,7 @@ if (REDUCED) document.body.classList.add('no-motion');
     ctx.clearRect(-L.w, -L.h, L.w * 3, L.h * 3);
     L.nodes.forEach(s => { N[s.id].appear = 1; });
     E.forEach(e => e.prog = 1);
+    drawLanes(1);
     E.forEach(drawEdge);
     L.nodes.forEach(s => drawNode(N[s.id], 0));
   }
@@ -1930,7 +2054,7 @@ if (!REDUCED){
   const ta = document.getElementById('trackAfter');
   const mb = document.getElementById('raceBeforeMs');
   const ma = document.getElementById('raceAfterMs');
-  const ROWS = 12, BEFORE_MS = 2400, AFTER_MS = 1440;   /* 40% faster */
+  const ROWS = 12, BEFORE_MS = 4280, AFTER_MS = 100;    /* 42.8× faster */
   let busy = false;
 
   function lane(host, total, out, batched){
